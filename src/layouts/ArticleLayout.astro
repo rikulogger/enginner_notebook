@@ -1,0 +1,68 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import "../styles/markdown/base-theme-markdown.css"
+
+const { title, image, headings } = Astro.props;
+---
+<BaseLayout>
+	<div class="container">
+		<main class="markdown-body">
+			<!-- 記事タイトル -->
+			<div>
+				<img>
+				<h1>{title}</h1>
+			</div>
+			<!-- 記事本文 -->
+			<slot/>
+			<!-- 関連記事表示 -->
+			<div>
+				<!-- 記事カードをコンポーネント作成 -->
+				<article></article>
+			</div>
+		</main>
+		<aside>
+			<div>
+				<h4>プロフィール</h4>
+				<div>
+					<div>
+						<img>
+						<b>Ritsu</b>
+					</div>
+					<hr>
+					<dl>
+						<dt>所在地</dt><dd>沖縄</dd>
+						<dt>職業</dt><dd>エンジニア</dd>
+						<dt>経歴</dt><dd>ああああああああああああああああああああああああああ</dd>
+					</dl>
+				</div>
+			</div>
+			<nav>
+				<h3>目次</h3>
+				<ul>
+					
+				</ul>
+			</nav>
+			<div>
+				広告表示領域
+			</div>
+		</aside>
+	</div>
+</BaseLayout>
+
+
+<style>
+	.container {
+		display: flex;
+		margin: 0% 5%;
+	}
+
+	main {
+		flex: 3;
+		// background-color: aqua;
+	}
+
+	aside {
+		flex: 1;
+		background-color: bisque;
+	}
+</style>
